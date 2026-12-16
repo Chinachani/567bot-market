@@ -114,6 +114,8 @@
 
 ### 安装、升级或重新授权
 
+在目标账号的独立启动器上[预检本机镜像](../567Bot/docs/plugin-management.md#镜像预检)。预览中的 `image_check` 为 `ready` 时，账号允许该摘要，主机和镜像通过当前检查。`unsupported` 或字段缺失时须人工核对。`not_allowed` 表示该账号未允许，`image_unavailable` 表示本机无法读取。预检失败不会出具批准摘要，修复后重新预览。浏览市场和固定公钥均不会触发镜像检查。
+
 ```sh
 567bot market install "$INDEX" "$MARKET_KEY" "$PLATFORM" "$ID" "$VERSION" "$SNAPSHOT" "$DIR" "$BOT"
 567bot market install "$INDEX" "$MARKET_KEY" "$PLATFORM" "$ID" "$VERSION" "$SNAPSHOT" "$DIR" "$BOT" --approve "$INSTALL_APPROVAL"
