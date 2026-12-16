@@ -82,6 +82,8 @@ INDEX="$CACHE/index.json"
 
 服务用户可用 `567bot admin serve ops /srv/567bot/config/fleet.json --market "$INDEX" "$MARKET_KEY"` 开启只读浏览。此方式固定启动时的快照，替换文件后需重启查询服务。也可将末尾的市场选项换为 `--market-cache "$CACHE" "$MARKET_KEY"`，下一次查询会核验同步后的本地索引。可选的 `--access 授权文件绝对路径` 放在市场选项前。服务用户可浏览清单内各账号对应的平台，委托用户须获该账号的 `status` 和 `market` 权限。账号无需在线。
 
+本机 `admin control` 和 `admin onboard` 也可选用 `--market-cache "$CACHE" "$MARKET_KEY"`。预览和确认各自获取共享锁，分别核验当前索引和目标清单，等待人工确认期间允许同步。即使只改变签发时间，旧快照的预览也会失效。若同步遇到目录忙，请先核对 `market status`，待当前操作结束后再同步。详见[管理台的市场更新和回退](../567Bot/docs/admin-api.md#跟随本地市场更新)。
+
 ```sh
 567bot admin get ops '/v1/accounts/telegram/10002/market?query=%2Ffun&limit=10'
 ```
