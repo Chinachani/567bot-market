@@ -1,6 +1,6 @@
-# 离线市场索引 v1
+# 签名市场索引 v1
 
-开发期由维护者签署本机文件，管理员用 `567bot market` 离线查询。市场签名覆盖目录和有效期，发布者签名覆盖插件清单。运行授权由目标平台和机器人账号的管理员单独批准。
+维护者签署文件后，可离线交付或提供 HTTPS 直达地址。管理员用 `567bot market` 查询本地文件。市场签名覆盖目录和有效期，发布者签名覆盖插件清单。运行授权由目标平台和机器人账号的管理员单独批准。
 
 ## 收录草稿
 
@@ -41,6 +41,20 @@
 
 市场签名的输入依次为 ASCII `567bot.market.index.v1`、一个零字节和紧凑 `index` 对象的 UTF-8 字节。Ed25519 签名编码为 128 位小写十六进制。`snapshot` 是原始市场公钥字节与同一紧凑 `index` 字节依次拼接后的 SHA-256，表示为 64 位小写十六进制。目录或签发时间变化都会改变快照。
 
+## 同步签名索引
+
+维护者将已签文件原样提供给客户端。服务器应以 HTTP 200 直接返回完整文件，禁用压缩和跳转，正文最多 4 MiB。每次发布不同快照时，`issued_at` 至少比上一版晚一秒。要恢复旧内容，重新签发一份索引。不要发布种子或将未签草稿当作索引。
+
+管理员先独立核对公钥。`SOURCE` 为不含凭据、查询参数和片段的 HTTPS 地址。`CACHE` 为当前用户持有、权限 0700、无符号链接的已有绝对目录。每个市场公钥使用独立目录。
+
+```sh
+567bot market sync "$SOURCE" "$MARKET_KEY" "$CACHE"
+567bot market status "$CACHE" "$MARKET_KEY"
+INDEX="$CACHE/index.json"
+```
+
+只有 `sync` 联网。可显式使用 `BOT567_PROXY`，未设置时直连。客户端拒绝错误证书、无效签名、过期索引、较早签发的快照和同秒签发的不同快照。重复同步同一快照返回 `changed: false`。更新保留 `previous.json`。本地过期索引仍用于判定签发顺序。回执不明时先执行 `status`，核对 `snapshot`、`issued_at`、`expires_at`、`entries` 和 `expired`。请独立保存成功回执，更换整个缓存目录会失去本机比较依据。
+
 ## 搜索、翻页和指定版本
 
 以下命令使用变量占位。`PLATFORM` 取 `qq_official`、`telegram` 或 `onebot_v11`。先查第一页，将返回的 `snapshot` 保存为 `SNAPSHOT`。如需浏览全部兼容插件，省略 `--query`、`--tag` 及其参数。
@@ -66,7 +80,7 @@
 
 ## 本机管理接口的市场视图
 
-服务用户可用 `567bot admin serve ops /srv/567bot/config/fleet.json --market "$INDEX" "$MARKET_KEY"` 开启只读浏览。可选的 `--access 授权文件绝对路径` 放在 `--market` 前。服务启动时验签并固定索引，替换文件后需重启查询服务。服务用户可浏览清单内各账号对应的平台，委托用户须获该账号的 `status` 和 `market` 权限。账号无需在线。
+服务用户可用 `567bot admin serve ops /srv/567bot/config/fleet.json --market "$INDEX" "$MARKET_KEY"` 开启只读浏览。此方式固定启动时的快照，替换文件后需重启查询服务。也可将末尾的市场选项换为 `--market-cache "$CACHE" "$MARKET_KEY"`，下一次查询会核验同步后的本地索引。可选的 `--access 授权文件绝对路径` 放在市场选项前。服务用户可浏览清单内各账号对应的平台，委托用户须获该账号的 `status` 和 `market` 权限。账号无需在线。
 
 ```sh
 567bot admin get ops '/v1/accounts/telegram/10002/market?query=%2Ffun&limit=10'
@@ -74,7 +88,7 @@
 
 `GET /v1/accounts/{platform}/{bot}/market` 沿用上述兼容性和分页规则，参数名为 `query`、`tag`、`page`、`limit`、`snapshot`。路径及编码后的查询串合计最多 512 字节，含 `?`。此限制仅适用于管理请求。平台来自清单，索引和公钥由服务端配置。
 
-分页顶层字段与 `market search` 一致，`plugins[]` 仅含 `id`、`version`、`name`、`summary`、`tags`、`permissions`。快照不符返回 409 `market_changed`，索引过期返回 503 `market_expired`。授权、错误码和翻页示例见同级核心仓库的[市场只读查询](../567Bot/docs/admin-api.md#市场只读查询)。管理员核对完整清单与批准变更时使用 `567bot market`。
+分页顶层字段与 `market search` 一致，`plugins[]` 仅含 `id`、`version`、`name`、`summary`、`tags`、`permissions`。快照不符返回 409 `market_changed`，固定索引失效返回 503 `market_expired`，同步缓存失效返回 503 `market_unavailable`。授权、错误码和翻页示例见同级核心仓库的[市场只读查询](../567Bot/docs/admin-api.md#市场只读查询)。管理员核对完整清单与批准变更时使用 `567bot market`。
 
 ## 按账号预览和批准
 
@@ -129,4 +143,4 @@
 567bot plugin "$DIR" "$PLATFORM" "$BOT" audit
 ```
 
-当前只支持开发期本机文件和预先导入的 Linux Docker 镜像。没有在线目录、自动拉取镜像或自动升级。空目录、搜索无结果、条目移除和索引过期都不会撤销本机授权或清理已安装插件。
+同步仅更新已签目录。插件仍使用预先导入的 Linux Docker 镜像，尚未提供公共源、自动拉取镜像或自动升级。空目录、搜索无结果、条目移除和索引过期都不会撤销本机授权或清理已安装插件。
