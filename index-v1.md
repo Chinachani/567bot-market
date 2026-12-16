@@ -50,7 +50,7 @@
 ```sh
 567bot market sync "$SOURCE" "$MARKET_KEY" "$CACHE"
 567bot market status "$CACHE" "$MARKET_KEY"
-INDEX="$CACHE/index.json"
+567bot market search --cache "$CACHE" "$MARKET_KEY" "$PLATFORM"
 ```
 
 只有 `sync` 联网。可显式使用 `BOT567_PROXY`，未设置时直连。客户端拒绝错误证书、无效签名、过期索引、较早签发的快照和同秒签发的不同快照。重复同步同一快照返回 `changed: false`。更新保留 `previous.json`。本地过期索引仍用于判定签发顺序。回执不明时先执行 `status`，核对 `snapshot`、`issued_at`、`expires_at`、`entries` 和 `expired`。请独立保存成功回执，更换整个缓存目录会失去本机比较依据。
@@ -58,6 +58,8 @@ INDEX="$CACHE/index.json"
 ## 搜索、翻页和指定版本
 
 以下命令使用变量占位。`PLATFORM` 取 `qq_official`、`telegram` 或 `onebot_v11`。先查第一页，将返回的 `snapshot` 保存为 `SNAPSHOT`。如需浏览全部兼容插件，省略 `--query`、`--tag` 及其参数。
+
+`INDEX` 指向独立的已签文件。使用同步目录时，在 `market search`、`show`、`install`、`upgrade` 和 `regrant` 中将 `"$INDEX"` 换成 `--cache "$CACHE"`。这样会复核当前文件、已有备份和签发顺序。预览与批准各自持有共享锁，等待确认时允许同步。目录忙时先等同步完成，快照改变后重新查询和预览。直接传递单文件路径不会校验备份或协调同步。
 
 ```sh
 567bot market search "$INDEX" "$MARKET_KEY" "$PLATFORM" --query "$QUERY" --tag "$TAG" --limit 10
