@@ -57,7 +57,7 @@
 
 ## 搜索、翻页和指定版本
 
-以下命令使用变量占位。`PLATFORM` 取 `qq_official`、`telegram` 或 `onebot_v11`。先查第一页，将返回的 `snapshot` 保存为 `SNAPSHOT`。如需浏览全部兼容插件，省略 `--query`、`--tag` 及其参数。
+以下命令使用变量占位。`PLATFORM` 取 `qq_official`、`telegram`、`onebot_v11` 或 `milky`。外接平台的筛选结果只代表插件兼容性。[适配器](../567bot-adapters/README.md)由管理员按需单独安装。先查第一页，将返回的 `snapshot` 保存为 `SNAPSHOT`。如需浏览全部兼容插件，省略 `--query`、`--tag` 及其参数。
 
 `INDEX` 指向独立的已签文件。使用同步目录时，在 `market search`、`show`、`install`、`upgrade` 和 `regrant` 中将 `"$INDEX"` 换成 `--cache "$CACHE"`。这样会复核当前文件、已有备份和签发顺序。预览与批准各自持有共享锁，等待确认时允许同步。目录忙时先等同步完成，快照改变后重新查询和预览。直接传递单文件路径不会校验备份或协调同步。
 
