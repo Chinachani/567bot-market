@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-20",
+  "platforms": {
+    "onebot_v11": "onebot_v11.json",
+    "qq_official": "qq_official.json",
+    "telegram": "telegram.json"
+  }
+}

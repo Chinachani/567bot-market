@@ -1,4 +1,165 @@
 {
   "schema_version": 1,
-  "plugins": []
+  "plugins": [
+    {
+      "id": "plugin.shortcuts",
+      "name": "娱乐与工具",
+      "version": "1.0.0",
+      "category": "工具与统计",
+      "description": "随机选择、掷骰、精确计算与个人快捷指令别名（/fun、/sc）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins/tree/main/shortcuts",
+      "runtime_hint": "轻量扩展，无需额外容器",
+      "tags": ["fun", "alias", "calc"]
+    },
+    {
+      "id": "plugin.group.insights",
+      "name": "群观察统计",
+      "version": "1.0.0",
+      "category": "工具与统计",
+      "description": "群活跃与进退群聚合统计（/gstats），默认关闭采集且不存消息正文。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins",
+      "runtime_hint": "默认关闭采集，仅存聚合计数",
+      "tags": ["stats", "group", "privacy"]
+    },
+    {
+      "id": "plugin.meme",
+      "name": "表情包",
+      "version": "1.4.0",
+      "category": "媒体与清理",
+      "description": "多图/单图/图文表情包生成与拍一拍加权随机触发（/meme）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins/tree/main/meme",
+      "runtime_hint": "依赖 567bot-meme-worker Sidecar",
+      "tags": ["meme", "image", "poke"]
+    },
+    {
+      "id": "plugin.bili",
+      "name": "B站解析",
+      "version": "1.0.0",
+      "category": "媒体与清理",
+      "description": "哔哩哔哩视频信息解析与封面展示（/bili）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins",
+      "runtime_hint": "依赖 bilibiliwatch-api 服务",
+      "tags": ["bilibili", "video"]
+    },
+    {
+      "id": "plugin.dy",
+      "name": "抖音解析",
+      "version": "1.0.0",
+      "category": "媒体与清理",
+      "description": "抖音视频信息解析与封面展示（/dy）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins",
+      "runtime_hint": "依赖 douyinwatch-api 服务",
+      "tags": ["douyin", "video"]
+    },
+    {
+      "id": "plugin.watermarks",
+      "name": "水印清理",
+      "version": "1.0.0",
+      "category": "媒体与清理",
+      "description": "图片元数据检测与水印清理服务接入（/wm、/watermark）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins/tree/main/watermarks",
+      "runtime_hint": "依赖 watermarks-remover 服务",
+      "tags": ["watermark", "image", "metadata"]
+    },
+    {
+      "id": "plugin.sw",
+      "name": "Steam 监控",
+      "version": "1.0.0",
+      "category": "监控与账号",
+      "description": "Steam 好友在线与游玩状态轮询播报（/sw）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins",
+      "runtime_hint": "需配置 Steam Web API Key",
+      "tags": ["steam", "monitor"]
+    },
+    {
+      "id": "plugin.na",
+      "name": "New API 用户中心",
+      "version": "1.0.0",
+      "category": "监控与账号",
+      "description": "New API / One API 余额、令牌与告警查询（/na）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins",
+      "runtime_hint": "需配置 New API 站点地址",
+      "tags": ["newapi", "quota"]
+    },
+    {
+      "id": "plugin.drawimg.service",
+      "name": "绘图服务",
+      "version": "1.2.0",
+      "category": "AI 与文档",
+      "description": "兼容 OpenAI 协议的 AI 绘图、改图与积分计费插件（/dg）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins/tree/main/drawimg",
+      "runtime_hint": "需配置兼容 OpenAI 的绘图上游",
+      "tags": ["ai", "image", "billing"]
+    },
+    {
+      "id": "plugin.audio.service",
+      "name": "语音服务",
+      "version": "1.2.0",
+      "category": "AI 与文档",
+      "description": "AI 语音合成与音频生成服务插件（/tts、/ad）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins",
+      "runtime_hint": "需配置兼容 OpenAI 的 TTS 上游",
+      "tags": ["ai", "audio", "tts"]
+    },
+    {
+      "id": "plugin.video.service",
+      "name": "视频服务",
+      "version": "1.2.0",
+      "category": "AI 与文档",
+      "description": "AI 文生/图生视频异步任务与计费插件（/vd）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins",
+      "runtime_hint": "需配置兼容异步视频生成上游",
+      "tags": ["ai", "video", "billing"]
+    },
+    {
+      "id": "plugin.word2ppt",
+      "name": "Word 转 PPT",
+      "version": "1.2.0",
+      "category": "AI 与文档",
+      "description": "文档转演示文稿与排队推送服务接入（/ppt、/w2p）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins",
+      "runtime_hint": "依赖 word2ppt-worker（LibreOffice）",
+      "tags": ["doc", "ppt", "billing"]
+    },
+    {
+      "id": "plugin.game.naruto",
+      "name": "火影怀旧融合版",
+      "version": "1.1.0",
+      "category": "文游",
+      "description": "火影题材文字网游接入（/hy）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins",
+      "runtime_hint": "依赖 567bot-games 宿主服务",
+      "tags": ["game", "rpg"]
+    },
+    {
+      "id": "plugin.game.skycity",
+      "name": "天空之城怀旧版",
+      "version": "1.1.0",
+      "category": "文游",
+      "description": "天空之城文字网游接入（/tkzc）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins",
+      "runtime_hint": "依赖 567bot-games 宿主服务",
+      "tags": ["game", "rpg"]
+    },
+    {
+      "id": "plugin.game.nations",
+      "name": "大国崛起怀旧版",
+      "version": "1.1.0",
+      "category": "文游",
+      "description": "策略国战文字网游接入（/dgjq）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins",
+      "runtime_hint": "依赖 567bot-games 宿主服务",
+      "tags": ["game", "strategy"]
+    },
+    {
+      "id": "plugin.game.familiars",
+      "name": "使魔大战怀旧版",
+      "version": "1.1.0",
+      "category": "文游",
+      "description": "使魔养成与对战文字网游接入（/smdz）。",
+      "repo_url": "https://github.com/Chinachani/567bot-plugins",
+      "runtime_hint": "依赖 567bot-games 宿主服务",
+      "tags": ["game", "rpg"]
+    }
+  ]
 }
