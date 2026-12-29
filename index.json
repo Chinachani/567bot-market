@@ -24,7 +24,7 @@
     {
       "id": "plugin.meme",
       "name": "表情包",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "category": "媒体与清理",
       "description": "多图/单图/图文表情包生成、动图保真与拍一拍加权随机触发（/meme）。",
       "repo_url": "https://github.com/Chinachani/567bot-plugins/tree/main/meme",
@@ -84,7 +84,7 @@
     {
       "id": "plugin.drawimg.service",
       "name": "绘图服务",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "category": "AI 与文档",
       "description": "支持文生图、单图/多图改图与个人偏好配置（/dg）。",
       "repo_url": "https://github.com/Chinachani/567bot-plugins/tree/main/drawimg",
@@ -94,7 +94,7 @@
     {
       "id": "plugin.audio.service",
       "name": "语音服务",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "category": "AI 与文档",
       "description": "支持 /tts 与 /ad 语音合成及个人音色/语速/格式偏好。",
       "repo_url": "https://github.com/Chinachani/567bot-plugins",
@@ -104,7 +104,7 @@
     {
       "id": "plugin.video.service",
       "name": "视频服务",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "category": "AI 与文档",
       "description": "支持文生视频、图生视频与个人参数偏好（/vd）。",
       "repo_url": "https://github.com/Chinachani/567bot-plugins",
@@ -114,7 +114,7 @@
     {
       "id": "plugin.word2ppt",
       "name": "Word 转 PPT",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "category": "AI 与文档",
       "description": "支持主题生成与上传 docx/md/txt/pdf 文档转 PPT（/ppt、/w2p）。",
       "repo_url": "https://github.com/Chinachani/567bot-plugins",
