@@ -124,7 +124,7 @@
     {
       "id": "plugin.game.naruto",
       "name": "火影怀旧融合版",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "category": "文游",
       "description": "火影题材文字网游接入（/hy）。",
       "repo_url": "https://github.com/Chinachani/567bot-plugins",
@@ -134,7 +134,7 @@
     {
       "id": "plugin.game.skycity",
       "name": "天空之城怀旧版",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "category": "文游",
       "description": "天空之城文字网游接入（/tkzc）。",
       "repo_url": "https://github.com/Chinachani/567bot-plugins",
@@ -144,7 +144,7 @@
     {
       "id": "plugin.game.nations",
       "name": "大国崛起怀旧版",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "category": "文游",
       "description": "策略国战文字网游接入（/dgjq）。",
       "repo_url": "https://github.com/Chinachani/567bot-plugins",
@@ -154,7 +154,7 @@
     {
       "id": "plugin.game.familiars",
       "name": "使魔大战怀旧版",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "category": "文游",
       "description": "使魔养成与对战文字网游接入（/smdz）。",
       "repo_url": "https://github.com/Chinachani/567bot-plugins",
